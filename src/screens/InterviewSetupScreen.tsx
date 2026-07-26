@@ -20,12 +20,33 @@ const QUESTION_COUNTS = [5, 10, 15];
 
 const InterviewSetupScreen: React.FC<Props> = ({ navigation }) => {
   const { colors } = useTheme();
-  const [difficulty, setDifficulty] = useState<any>('mixed');
+  const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(['mixed']);
   const [count, setCount] = useState<number>(5);
+
+  const toggleDifficulty = (key: string) => {
+    if (key === 'mixed') {
+      setSelectedDifficulties(['mixed']);
+      return;
+    }
+
+    const withoutMixed = selectedDifficulties.filter((k) => k !== 'mixed');
+    let next: string[];
+    if (withoutMixed.includes(key)) {
+      next = withoutMixed.filter((k) => k !== key);
+    } else {
+      next = [...withoutMixed, key];
+    }
+
+    if (next.length === 0) {
+      setSelectedDifficulties(['mixed']);
+    } else {
+      setSelectedDifficulties(next);
+    }
+  };
 
   const handleStart = () => {
     navigation.navigate('InterviewSession', {
-      difficulty,
+      difficulty: selectedDifficulties.length === 1 ? selectedDifficulties[0] : (selectedDifficulties as any),
       questionCount: count,
     });
   };
@@ -45,10 +66,13 @@ const InterviewSetupScreen: React.FC<Props> = ({ navigation }) => {
         {/* Content */}
         <View style={styles.content}>
           {/* Difficulty Pick */}
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>Choose Difficulty</Text>
+          <View style={styles.sectionHeaderRow}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Choose Difficulty</Text>
+            <Text style={[styles.multiSelectBadge, { color: colors.primary }]}>Multi-Select</Text>
+          </View>
           <View style={styles.diffContainer}>
             {DIFFICULTIES.map((diff) => {
-              const isSelected = difficulty === diff.key;
+              const isSelected = selectedDifficulties.includes(diff.key);
               return (
                 <TouchableOpacity
                   key={diff.key}
@@ -61,7 +85,7 @@ const InterviewSetupScreen: React.FC<Props> = ({ navigation }) => {
                     },
                   ]}
                   activeOpacity={0.8}
-                  onPress={() => setDifficulty(diff.key)}
+                  onPress={() => toggleDifficulty(diff.key)}
                 >
                   <View style={styles.diffHeader}>
                     <Text style={[styles.diffLabel, { color: colors.text }]}>{diff.label}</Text>
@@ -145,12 +169,23 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingTop: 10,
   },
+  sectionHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 14,
+  },
   sectionTitle: {
     fontSize: 15,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 12,
+  },
+  multiSelectBadge: {
+    fontSize: 12,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
   diffContainer: {
     gap: 12,

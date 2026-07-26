@@ -141,7 +141,7 @@ const HomeScreen: React.FC = () => {
           <View style={styles.gridRow}>
             <TouchableOpacity
               style={[styles.gridCard, { backgroundColor: colors.card, borderColor: colors.border }]}
-              onPress={() => navigation.navigate('MainTabs', { screen: 'Practice' })}
+              onPress={() => navigation.navigate('Practice')}                
               activeOpacity={0.7}
             >
               <View style={[styles.gridIconCircle, { backgroundColor: colors.success + '15' }]}>
@@ -167,7 +167,7 @@ const HomeScreen: React.FC = () => {
           {/* Quick Quiz Card */}
           <TouchableOpacity
             style={[styles.quizCard, { backgroundColor: colors.card, borderColor: colors.border }]}
-            onPress={() => navigation.navigate('QuizSetup')}
+            onPress={() => navigation.navigate('MainTabs', { screen: 'QuizSetup' } as any)}
           >
             <View style={[styles.quizIconBg, { backgroundColor: colors.primary + '15' }]}>
               <Ionicons name="flash" size={24} color={colors.primary} />
@@ -197,7 +197,7 @@ const HomeScreen: React.FC = () => {
 
             <TouchableOpacity
               style={[styles.gridCard, { backgroundColor: colors.card, borderColor: colors.border }]}
-              onPress={() => navigation.navigate('MainTabs', { screen: 'Progress' })}
+              onPress={() => navigation.navigate('Progress')}              
               activeOpacity={0.7}
             >
               <View style={[styles.gridIconCircle, { backgroundColor: '#38bdf815' }]}>

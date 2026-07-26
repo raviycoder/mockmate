@@ -13,8 +13,8 @@ export interface QuestionAnswer {
 // ---------------- Quiz Types ----------------
 
 export interface QuizConfig {
-  difficulty: Difficulty | 'mixed';
-  category: string | 'all';
+  difficulty: (Difficulty | 'mixed')[] | Difficulty | 'mixed';
+  category: string[] | string;
   questionCount: number;
   timeLimitSecs: number;
   includePremium: boolean;

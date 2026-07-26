@@ -3,18 +3,18 @@ import { Role, QuizConfig } from '../types';
 
 export type TabParamList = {
   Home: undefined;
-  Practice: undefined;
-  Progress: undefined;
-  Profile: undefined;
   QuizSetup: undefined;
+  Profile: undefined;
 };
 
 export type RootStackParamList = {
   Onboarding: undefined;
   RoleSelect: undefined;
   MainTabs: NavigatorScreenParams<TabParamList>;
+  Practice: undefined;
+  Progress: undefined;
   InterviewSetup: undefined;
-  InterviewSession: { difficulty: 'easy' | 'medium' | 'hard' | 'mixed'; questionCount: number };
+  InterviewSession: { difficulty: ('easy' | 'medium' | 'hard' | 'mixed')[] | string; questionCount: number };
   InterviewReview: { sessionId: string };
   InterviewHistory: undefined;
   QuizSetup: undefined;

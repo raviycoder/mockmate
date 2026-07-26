@@ -81,8 +81,17 @@ const PracticeScreen: React.FC = () => {
   };
 
   return (
-    <ScreenWrapper edges={['bottom', 'left', 'right']}>
+    <ScreenWrapper>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        {/* Header with back button */}
+        <View style={[styles.screenHeader, { borderBottomColor: colors.border }]}>
+          <TouchableOpacity style={styles.backBtn} onPress={() => navigation.goBack()}>
+            <Ionicons name="arrow-back" size={24} color={colors.text} />
+          </TouchableOpacity>
+          <Text style={[styles.screenHeaderTitle, { color: colors.text }]}>Practice Topics</Text>
+          <View style={styles.backBtn} />
+        </View>
+
         {/* Category Tabs */}
         <View style={[styles.tabsWrapper, { borderBottomColor: colors.border }]}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsScroll}>
@@ -222,6 +231,16 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
+  screenHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    borderBottomWidth: 1,
+  },
+  backBtn: { width: 40, height: 40, justifyContent: 'center' },
+  screenHeaderTitle: { fontSize: 18, fontWeight: '700' },
   tabsWrapper: {
     borderBottomWidth: 1,
   },

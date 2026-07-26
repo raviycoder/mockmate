@@ -14,7 +14,7 @@ import { useTheme } from '../components/ui/ThemeContext';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigation/types';
-import { getUserRole, resetPreferences } from '../storage/preferences';
+import { getUserRole, resetPreferences, getQuizTimerPreference, setQuizTimerPreference } from '../storage/preferences';
 import { clearDatabase, getSessions } from '../database/db';
 import { Role } from '../types';
 
@@ -49,7 +49,7 @@ const SettingItem: React.FC<SettingItemProps> = ({
     >
       <View style={styles.menuLeft}>
         <Ionicons name={icon} size={22} color={iconColor} />
-        <Text style={[styles.menuLabel, { color: textColor }]}>{label}</Text>
+        <Text style={[styles.menuLabel, { color: textColor }]} numberOfLines={1}>{label}</Text>
       </View>
       <View style={styles.menuRight}>
         {value && <Text style={[styles.menuValue, { color: colors.textSecondary }]}>{value}</Text>}
@@ -65,6 +65,7 @@ const ProfileScreen: React.FC = () => {
   
   const [role, setRole] = useState<Role | null>(null);
   const [totalSessions, setTotalSessions] = useState(0);
+  const [quizTimer, setQuizTimer] = useState<number>(30);
   const [loading, setLoading] = useState(true);
 
   useFocusEffect(
@@ -74,9 +75,11 @@ const ProfileScreen: React.FC = () => {
         try {
           const userRole = await getUserRole();
           const sessions = await getSessions();
+          const timerVal = await getQuizTimerPreference();
           if (isMounted) {
             setRole(userRole);
             setTotalSessions(sessions.length);
+            setQuizTimer(timerVal);
           }
         } catch (e) {
           console.error(e);
@@ -97,6 +100,25 @@ const ProfileScreen: React.FC = () => {
     if (r === 'frontend') return 'Frontend Developer';
     if (r === 'backend') return 'Backend Developer';
     return 'Full Stack Developer';
+  };
+
+  const handleTimerChange = () => {
+    Alert.alert(
+      'Quiz Question Time Limit',
+      'Select time limit per question for Quick Quizzes:',
+      [
+        { text: '15 seconds', onPress: () => updateTimer(15) },
+        { text: '30 seconds (Default)', onPress: () => updateTimer(30) },
+        { text: '45 seconds', onPress: () => updateTimer(45) },
+        { text: '60 seconds', onPress: () => updateTimer(60) },
+        { text: 'Cancel', style: 'cancel' },
+      ]
+    );
+  };
+
+  const updateTimer = async (secs: number) => {
+    setQuizTimer(secs);
+    await setQuizTimerPreference(secs);
   };
 
   const handleResetProgress = () => {
@@ -201,6 +223,12 @@ const ProfileScreen: React.FC = () => {
             label="App Theme"
             value={getThemeValueLabel()}
             onPress={handleThemeChange}
+          />
+          <SettingItem
+            icon="time-outline"
+            label="Quiz Question Time Limit"
+            value={`${quizTimer}s / Q`}
+            onPress={handleTimerChange}
           />
           <SettingItem
             icon="wallet-outline"
@@ -317,18 +345,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+    flex: 1,
+    marginRight: 8,
   },
   menuLabel: {
     fontSize: 15,
     fontWeight: '600',
+    flex: 1,
   },
   menuRight: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
+    flexShrink: 0,
   },
   menuValue: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '600',
   },
   version: {

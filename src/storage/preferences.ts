@@ -7,6 +7,16 @@ const KEYS = {
   STREAK: 'mockmate_streak',
   LAST_ACTIVE_DATE: 'mockmate_last_active_date',
   THEME: 'mockmate_theme',
+  QUIZ_TIMER: 'mockmate_quiz_timer',
+};
+
+export const getQuizTimerPreference = async (): Promise<number> => {
+  const val = await AsyncStorage.getItem(KEYS.QUIZ_TIMER);
+  return val ? parseInt(val, 10) : 30; // default 30 seconds
+};
+
+export const setQuizTimerPreference = async (seconds: number): Promise<void> => {
+  await AsyncStorage.setItem(KEYS.QUIZ_TIMER, seconds.toString());
 };
 
 export const getOnboardingComplete = async (): Promise<boolean> => {

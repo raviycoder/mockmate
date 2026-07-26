@@ -44,9 +44,10 @@ const InterviewSessionScreen: React.FC<Props> = ({ route, navigation }) => {
           return q.role === roleFilter;
         });
 
-        // Filter by difficulty
-        if (difficulty !== 'mixed') {
-          filtered = filtered.filter((q) => q.difficulty === difficulty);
+        // Filter by difficulty (supports array or single string)
+        const selectedDifficulties = Array.isArray(difficulty) ? difficulty : [difficulty];
+        if (!selectedDifficulties.includes('mixed')) {
+          filtered = filtered.filter((q) => selectedDifficulties.includes(q.difficulty));
         }
 
         // Shuffle questions
@@ -134,7 +135,7 @@ const InterviewSessionScreen: React.FC<Props> = ({ route, navigation }) => {
         id: sessionId,
         date: new Date().toISOString(),
         role: userRole || 'frontend',
-        difficulty: difficulty,
+        difficulty: Array.isArray(difficulty) ? (difficulty.join(',') as any) : difficulty,
         questionIds: questionIds,
         duration: duration,
         ratings: defaultRatings,

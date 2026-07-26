@@ -26,16 +26,19 @@ const shuffleArray = <T>(array: T[]): T[] => {
 };
 
 export const generateQuiz = (config: QuizConfig): QuizQuestion[] => {
+  const selectedCategories = Array.isArray(config.category) ? config.category : [config.category];
+  const selectedDifficulties = Array.isArray(config.difficulty) ? config.difficulty : [config.difficulty];
+
   // 1. Filter questions based on config
   let pool = allQuestions.filter((q) => {
     // Filter out premium if includePremium is false
     if (!config.includePremium && q.isPremium) return false;
     
     // Filter by topic / category
-    if (config.category !== 'all' && q.topic !== config.category) return false;
+    if (!selectedCategories.includes('all') && !selectedCategories.includes(q.topic)) return false;
     
     // Filter by difficulty
-    if (config.difficulty !== 'mixed' && q.difficulty !== config.difficulty) return false;
+    if (!selectedDifficulties.includes('mixed') && !selectedDifficulties.includes(q.difficulty)) return false;
     
     return true;
   });
@@ -44,7 +47,7 @@ export const generateQuiz = (config: QuizConfig): QuizQuestion[] => {
   if (pool.length < config.questionCount) {
     pool = allQuestions.filter((q) => {
       if (!config.includePremium && q.isPremium) return false;
-      if (config.category !== 'all' && q.topic !== config.category) return false;
+      if (!selectedCategories.includes('all') && !selectedCategories.includes(q.topic)) return false;
       return true;
     });
   }

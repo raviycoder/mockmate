@@ -9,6 +9,7 @@ import Timer from '../components/ui/Timer';
 import { RootStackParamList } from '../navigation/types';
 import { QuizConfig, QuizQuestion, QuizResult } from '../types';
 import { generateQuiz } from '../utils/quizEngine';
+import { saveQuizResult } from '../database/db';
 
 type QuizSessionRouteProp = {
   key: string;
@@ -128,8 +129,8 @@ const QuizSessionScreen: React.FC = () => {
             timeTakenSecs: 0,
           };
 
-          const { saveQuizResult } = require('../database/db');
           await saveQuizResult(result);
+          
           
           navigation.replace('QuizResult', { resultId, justCompleted: true });
         } catch (e) {
