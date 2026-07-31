@@ -84,7 +84,7 @@ const QuizHistoryScreen: React.FC = () => {
           <Text style={[styles.emptyText, { color: colors.textSecondary }]}>No quiz history yet.</Text>
           <TouchableOpacity 
             style={[styles.startButton, { backgroundColor: colors.primary }]}
-            onPress={() => navigation.navigate('MainTabs', { screen: 'QuizSetup' } as any)}
+            onPress={() => navigation.navigate('QuizSetup')}
           >
             <Text style={styles.startButtonText}>Take a Quiz</Text>
           </TouchableOpacity>

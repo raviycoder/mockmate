@@ -3,7 +3,7 @@ import { Role, QuizConfig } from '../types';
 
 export type TabParamList = {
   Home: undefined;
-  QuizSetup: undefined;
+  TestHub: undefined;
   Profile: undefined;
 };
 

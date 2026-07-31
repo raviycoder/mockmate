@@ -29,6 +29,9 @@ import QuizSetupScreen from "../screens/QuizSetupScreen";
 import QuizSessionScreen from "../screens/QuizSessionScreen";
 import QuizResultScreen from "../screens/QuizResultScreen";
 import QuizHistoryScreen from "../screens/QuizHistoryScreen";
+
+// Hub
+import TestHubScreen from "../screens/TestHubScreen";
 import ProgressScreen from "../screens/ProgressScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -85,13 +88,13 @@ const TabNavigator: React.FC = () => {
         }}
       />
 
-      {/* Tab 2: Practice — interview practice + quiz in one place */}
+      {/* Tab 2: Test Hub */}
       <Tab.Screen
-        name="QuizSetup"
-        component={QuizSetupScreen}
+        name="TestHub"
+        component={TestHubScreen}
         options={{
-          headerTitle: "Quick Quiz",
-          tabBarLabel: "Quiz",
+          headerTitle: "Test & Practice",
+          tabBarLabel: "Test",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="flash" size={size} color={color} />
           ),
@@ -172,6 +175,7 @@ const AppNavigator: React.FC = () => {
       <Stack.Screen name="Progress" component={ProgressScreen} />
 
       {/* Quiz Stack */}
+      <Stack.Screen name="QuizSetup" component={QuizSetupScreen} />
       <Stack.Screen name="QuizSession" component={QuizSessionScreen} />
       <Stack.Screen name="QuizResult" component={QuizResultScreen} />
       <Stack.Screen name="QuizHistory" component={QuizHistoryScreen} />

@@ -167,7 +167,7 @@ const HomeScreen: React.FC = () => {
           {/* Quick Quiz Card */}
           <TouchableOpacity
             style={[styles.quizCard, { backgroundColor: colors.card, borderColor: colors.border }]}
-            onPress={() => navigation.navigate('MainTabs', { screen: 'QuizSetup' } as any)}
+            onPress={() => navigation.navigate('QuizSetup')}
           >
             <View style={[styles.quizIconBg, { backgroundColor: colors.primary + '15' }]}>
               <Ionicons name="flash" size={24} color={colors.primary} />
